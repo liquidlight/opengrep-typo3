@@ -8,7 +8,7 @@ Images are published to the GitHub Container Registry for `linux/amd64` and `lin
 
 | Tag | Built from |
 | --- | --- |
-| `1.2.3`, `1.2`, `1` | Release tags (`v1.2.3`) |
+| `1.2.3`, `1.2`, `1` | Release tags (`1.2.3`) |
 | `main` | The `main` branch, for trying out changes before a release |
 
 ## Usage
@@ -42,10 +42,16 @@ sast:opengrep:
 From a project's root:
 
 ```bash
-docker run --rm -v "$PWD":/src ghcr.io/liquidlight/opengrep-typo3:1
+docker run --rm -t -v "$PWD":/src ghcr.io/liquidlight/opengrep-typo3:1
 ```
 
 This prints the findings, writes `opengrep.json` and `gl-code-quality-opengrep.json`, and exits 1 when there are `ERROR` findings. Run `opengrep-typo3 scan --help` for the options.
+
+`-t` gives opengrep a terminal, so the findings are in colour. Leave it out when the output isn't a terminal. In a Makefile recipe, check for a terminal before the command, not inside `$( )`, where stdout is never a terminal:
+
+```make
+[ -t 1 ] && tty=-t; docker run --rm $${tty:-} -v "$(CURDIR)":/src ghcr.io/liquidlight/opengrep-typo3:1
+```
 
 ## What fails the job
 
@@ -133,7 +139,7 @@ Dependabot keeps the GitHub Actions (pinned to commits) and the Dockerfile's bas
 Then run `make estate`, and release with a new tag:
 
 ```bash
-git tag v1.1.0 && git push origin v1.1.0
+git tag 1.1.0 && git push origin 1.1.0
 ```
 
 The first push creates the package on ghcr as private. Make it public in the package settings, or GitLab runners can't pull it.
