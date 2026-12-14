@@ -35,6 +35,21 @@ def fetch(repository, commit, target):
 	subprocess.run([*git, 'checkout', '--quiet', 'FETCH_HEAD'], check=True)
 
 
+def drop_interfile(rule):
+	"""Runs a rule per file without opengrep warning on every scan that interfile mode is off.
+
+	Interfile mode isn't enabled: across our sites it found nothing more and made scans over four times
+	slower, up to minutes on the largest. Without it, opengrep runs these rules per file anyway.
+	"""
+	options = rule.get('options')
+	if not isinstance(options, dict):
+		return
+	for option in ('interfile', 'taint_interfile'):
+		options.pop(option, None)
+	if not options:
+		del rule['options']
+
+
 def build_community(config, source, out):
 	disabled = set(config.get('disable', []))
 	severity = config.get('severity', {})
@@ -54,9 +69,10 @@ def build_community(config, source, out):
 	count = 0
 	for path in sorted(selected - disabled):
 		data = yaml.safe_load((source / path).read_text())
-		if path in severity:
-			for rule in data['rules']:
+		for rule in data['rules']:
+			if path in severity:
 				rule['severity'] = severity[path]
+			drop_interfile(rule)
 		dump(data, out / 'community' / path)
 		count += 1
 

@@ -112,7 +112,7 @@ All Fluid rules are `WARNING`. ke_search's `searchword` and `resultrow.title` ar
 
 ### Community
 
-The PHP, JavaScript, TypeScript and secrets rules from [opengrep-rules](https://github.com/opengrep/opengrep-rules), at the commit pinned in [`community.yaml`](community.yaml). That file also lists the rules left out and the severities changed, with the reason for each.
+The PHP, JavaScript, TypeScript and secrets rules from [opengrep-rules](https://github.com/opengrep/opengrep-rules), at the commit pinned in [`community.yaml`](community.yaml). That file also lists the rules left out and the severities changed, with the reason for each. The build removes the `interfile` option from the rules that set it, so they run per file without opengrep warning on every scan. Interfile analysis found nothing more across our sites and made scans over four times slower.
 
 ## Development
 
