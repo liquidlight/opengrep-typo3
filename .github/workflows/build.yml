@@ -3,7 +3,7 @@ name: Build
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
   pull_request:
   workflow_dispatch:
 
@@ -48,7 +48,7 @@ jobs:
             exit 1
           fi
 
-      # main is published as `main` for trying out changes; releases are published from v* tags
+      # main is published as `main` for trying out changes; releases are published from version tags (1.2.3)
       - uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         id: meta
         with:
