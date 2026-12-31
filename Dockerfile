@@ -1,7 +1,7 @@
 # opengrep release, verified against the signature its release workflow publishes
 ARG OPENGREP_VERSION=2.0.0
 
-FROM alpine:3.24 AS opengrep
+FROM alpine:3.25 AS opengrep
 ARG OPENGREP_VERSION
 ARG TARGETARCH
 COPY --from=gcr.io/projectsigstore/cosign:v2.4.1 /ko-app/cosign /usr/local/bin/cosign
@@ -37,7 +37,7 @@ RUN python scripts/build-rules.py --out /rules --fixtures \
 	done \
 	&& find /rules -type f ! -name '*.yaml' -delete
 
-FROM alpine:3.24
+FROM alpine:3.25
 ARG OPENGREP_VERSION
 LABEL org.opencontainers.image.title="opengrep-typo3" \
 	org.opencontainers.image.description="opengrep with security rules for TYPO3 projects" \
